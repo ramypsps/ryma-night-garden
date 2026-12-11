@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ryma — A Little Afterlife of Flowers</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+:root{--wine:#6f172d;--rose:#d99aaa;--cream:#f6e9df;--night:#09070d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--night);color:var(--cream);font-family:'Playfair Display',serif;overflow-x:hidden}
+body{min-height:100vh}
+.screen{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;padding:30px 18px}
+#intro{background:radial-gradient(ellipse at 50% 80%,#32101e 0%,#140b15 45%,#07060b 100%)}
+#intro:before,#intro:after{content:"";position:absolute;inset:0;pointer-events:none}
+#intro:before{opacity:.22;background-image:radial-gradient(#e8c4c9 1px,transparent 1px);background-size:43px 43px}
+#intro:after{background:linear-gradient(transparent 65%,rgba(0,0,0,.6))}
+.intro-inner{position:relative;z-index:2;text-align:center;width:min(760px,100%)}
+.kicker{font:11px Cinzel,serif;letter-spacing:.42em;color:#c68a9b;text-transform:uppercase}
+h1{font:clamp(32px,6vw,66px) Cinzel,serif;letter-spacing:.08em;font-weight:400;margin:20px 0 12px;text-shadow:0 0 35px #8d2948}
+.subtitle{color:#cbb7bd;font-style:italic;font-size:17px;margin:0 0 22px}
+.bat{width:min(330px,70vw);height:140px;margin:0 auto 4px;filter:drop-shadow(0 0 12px #9d294d);animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.bat path{fill:#160c15;stroke:#a44b68;stroke-width:1.5}
+.bat .wing{transform-box:fill-box;transform-origin:50% 50%;animation:flap .55s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.55)}}
+.coffin-wrap{position:relative;margin:20px auto 22px;width:170px;height:280px;filter:drop-shadow(0 18px 30px #000)}
+.coffin{position:absolute;inset:0;background:linear-gradient(110deg,#170c12,#4b1b2b 48%,#170a12);clip-path:polygon(18% 0,82% 0,100% 18%,91% 88%,50% 100%,9% 88%,0 18%);border:0}
+.coffin:before{content:"";position:absolute;inset:9px;background:linear-gradient(135deg,#6b3445,#24101a 55%,#5c2639);clip-path:polygon(18% 0,82% 0,100% 18%,91% 88%,50% 100%,9% 88%,0 18%)}
+.coffin-lid{position:absolute;inset:0;transform-origin:12% 12%;transition:transform 1.5s cubic-bezier(.2,.8,.2,1);background:linear-gradient(125deg,#5d2639,#1c0c15 55%,#713348);clip-path:polygon(18% 0,82% 0,100% 18%,91% 88%,50% 100%,9% 88%,0 18%);border:2px solid #b47a86;z-index:2}
+.coffin-lid:after{content:"✦";position:absolute;top:45%;left:46%;font-size:30px;color:#d8a2ac;text-shadow:0 0 14px #f3b3c4}
+.coffin.open .coffin-lid{transform:translate(-35px,-70px) rotate(-19deg)}
+.coffin-ornament{position:absolute;inset:15px;z-index:3;pointer-events:none;border:1px solid #b47a86;clip-path:polygon(18% 0,82% 0,100% 18%,91% 88%,50% 100%,9% 88%,0 18%);opacity:.8}
+.cta{border:1px solid #9c5369;background:rgba(74,20,39,.35);color:#f4dce2;padding:14px 27px;font:11px Cinzel,serif;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.cta:hover{background:#6f172d;box-shadow:0 0 25px #9d294d;transform:translateY(-2px)}
+.hint{font-size:12px;color:#987d86;margin-top:13px;font-style:italic}
+#garden{display:none;min-height:100svh;background:linear-gradient(180deg,#100a13,#26121d 55%,#100b12);padding:70px 20px 90px}
+#garden.show{display:block;animation:reveal 1.5s ease both}
+@keyframes reveal{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+.garden-head{text-align:center;position:relative;z-index:2;margin:0 auto 35px;max-width:760px}
+.garden-head .kicker{color:#d59aa9}
+.garden-head h2{font:clamp(34px,6vw,64px) Cinzel,serif;font-weight:400;margin:14px 0;color:#f4dfe3;text-shadow:0 0 24px #743047}
+.garden-head p{font-style:italic;color:#cbb2bb;font-size:17px}
+.flower-field{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:15px;position:relative}
+.flower{height:175px;position:relative;display:grid;place-items:center;border:1px solid rgba(215,160,177,.16);background:linear-gradient(145deg,rgba(102,43,66,.22),rgba(20,12,20,.28));border-radius:48% 48% 8px 8px;overflow:hidden;animation:rise .9s both;animation-delay:var(--delay)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.flower:after{content:"";position:absolute;bottom:-20px;width:2px;height:78px;background:#60764e;transform:rotate(5deg)}
+.bloom{font-size:52px;filter:drop-shadow(0 0 12px rgba(242,170,193,.22));z-index:1;animation:sway 4s ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes sway{50%{transform:rotate(7deg) scale(1.06)}}
+.flower span{position:absolute;bottom:13px;font:9px Cinzel,serif;letter-spacing:.12em;color:#d7b8c0;text-transform:uppercase;z-index:2}
+.message{text-align:center;margin:65px auto 0;position:relative;z-index:2}
+.message .mwah{font:clamp(48px,9vw,88px) 'Playfair Display',serif;font-style:italic;color:#f0b7c5;text-shadow:0 0 30px #9e3b5a}
+.message p{font:11px Cinzel,serif;letter-spacing:.35em;color:#c7a3ad;margin-top:8px}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.petal{position:absolute;top:-30px;width:9px;height:14px;background:#bd657f;border-radius:100% 0 100% 0;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg)}}
+footer{text-align:center;color:#765b66;font:9px Cinzel,serif;letter-spacing:.25em;margin-top:45px}
+@media(max-width:520px){.coffin-wrap{transform:scale(.86);margin:0 auto 8px}.flower-field{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.flower{height:145px}.bloom{font-size:45px}}
+</style>
+</head>
+<body>
+<section class="screen" id="intro">
+ <div class="intro-inner">
+  <div class="kicker">A little midnight offering</div>
+  <h1>THE NIGHT GARDEN</h1>
+  <p class="subtitle">Somewhere between the moonlight and a dream...</p>
+  <svg class="bat" viewBox="0 0 340 140" aria-label="A flying bat" role="img">
+   <path d="M170 70 C150 46 132 30 108 37 C88 18 60 15 38 32 C46 48 55 57 68 63 C44 58 24 66 8 87 C38 80 57 91 73 108 C91 93 108 88 129 92 C143 95 155 88 170 78 C185 88 197 95 211 92 C232 88 249 93 267 108 C283 91 302 80 332 87 C316 66 296 58 272 63 C285 57 294 48 302 32 C280 15 252 18 232 37 C208 30 190 46 170 70Z"/>
+   <path d="M151 66 Q170 48 189 66 L184 96 L170 110 L156 96Z"/>
+   <path d="M157 78 L164 80 M176 80 L183 78" stroke="#d88da4" stroke-width="3" fill="none"/>
+  </svg>
+  <div class="coffin-wrap">
+   <div class="coffin" id="coffin">
+    <div class="coffin-lid"></div><div class="coffin-ornament"></div>
+   </div>
+  </div>
+  <button class="cta" id="openBtn">Open the coffin</button>
+  <div class="hint">A secret is waiting beneath the velvet...</div>
+ </div>
+</section>
+<section id="garden">
+ <div class="garden-head">
+  <div class="kicker">Beyond the last heartbeat</div>
+  <h2>A garden for you</h2>
+  <p>Every bloom I could gather, from every corner of the earth.</p>
+ </div>
+ <div class="flower-field" id="flowers"></div>
+ <div class="message">
+  <div class="mwah">mwah, Ryma</div>
+  <p>WITH A THOUSAND LITTLE FLOWERS</p>
+ </div>
+ <footer>GATHERED UNDER THE SAME MOON</footer>
+</section>
+<div class="petals" id="petals"></div>
+<script>
+const blooms=[
+ ['🌹','Rose'],['🌷','Tulip'],['🌻','Sunflower'],['🌼','Daisy'],['🌺','Hibiscus'],['🪷','Lotus'],
+ ['🌸','Cherry blossom'],['💐','Wild bouquet'],['🪻','Hyacinth'],['🏵️','Marigold'],['🥀','Velvet rose'],['🌾','Wheat bloom'],
+ ['🌹','Damask rose'],['🌷','Parrot tulip'],['🌼','Chamomile'],['🌺','Helleborus'],['🪷','Water lily'],['🌸','Magnolia'],
+ ['🌻','Black-eyed Susan'],['🪻','Lavender'],['🏵️','Dahlia'],['🌼','Cosmos'],['🌸','Peony'],['🌺','Orchid'],
+ ['🌷','Iris'],['🌹','Camellia'],['🪷','Anemone'],['🌼','Poppy'],['🌸','Gardenia'],['💐','Forget-me-not'],
+ ['🌺','Bird of paradise'],['🌻','Calendula'],['🪻','Foxglove'],['🏵️','Zinnia'],['🌷','Bluebell'],['🌹','Ranunculus']
+];
+const field=document.getElementById('flowers');
+blooms.forEach(([emoji,name],i)=>{
+ const el=document.createElement('div');el.className='flower';el.style.setProperty('--delay',(i%12)*.055+'s');
+ el.innerHTML=`<div class="bloom">${emoji}</div><span>${name}</span>`;field.appendChild(el);
+});
+const petals=document.getElementById('petals');
+for(let i=0;i<24;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(8+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.setProperty('--drift',(Math.random()*180-90)+'px');petals.appendChild(p)}
+document.getElementById('openBtn').addEventListener('click',()=>{
+ document.getElementById('coffin').classList.add('open');
+ document.getElementById('openBtn').textContent='The garden awaits';
+ setTimeout(()=>{document.getElementById('intro').style.display='none';document.getElementById('garden').classList.add('show');window.scrollTo({top:0,behavior:'smooth'});},1250);
+});
+</script>
+</body>
+</html>
